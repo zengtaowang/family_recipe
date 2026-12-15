@@ -14,7 +14,7 @@ export function RecipeFormPage({ recipe, onSave }: { recipe?: Recipe; onSave: (r
   const [error, setError] = useState('')
   const [photoBusy, setPhotoBusy] = useState(false)
   const [photoProgress, setPhotoProgress] = useState('')
-  const [coverPhotoId, setCoverPhotoId] = useState('')
+  const [coverPhotoId, setCoverPhotoId] = useState(recipe?.coverPhotoId ?? '')
   const isEditing = Boolean(recipe)
 
   useEffect(() => {
