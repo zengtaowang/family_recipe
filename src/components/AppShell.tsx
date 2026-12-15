@@ -21,7 +21,7 @@ export function AppShell({ children, accountEmail, onConnect }: { children: Reac
         <p className="nav-label category-label">分类</p>
         {categories.map((category) => <a className={path === `/category/${category.id}` ? 'nav-link active' : 'nav-link'} href={`#/category/${category.id}`} key={category.id}><span>{category.icon}</span>{category.name}</a>)}
       </nav>
-      <div className="sidebar-note"><span>☁</span><div><strong>云端同步</strong><small>将在第 3 阶段启用</small></div></div>
+      <button className="sidebar-note" type="button" onClick={onConnect}><span>☁</span><div><strong>{accountEmail ? '云端已连接' : 'Google 云端菜谱'}</strong><small>{accountEmail ?? '点击连接并加载家庭菜谱'}</small></div></button>
     </aside>
     <header className="mobile-header"><a className="brand" href="#/"><span className="brand-mark">✳</span>Family Kitchen</a>{accountEmail ? <span className="account-chip">已连接</span> : <button className="add-button compact" onClick={onConnect}>连接 Google</button>}</header>
     <button className="google-connect" type="button" onClick={onConnect} disabled={!onConnect}>{accountEmail ? `☁ ${accountEmail}` : '连接 Google 云端'}</button>
