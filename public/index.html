@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Family Recipes</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>Our Family Recipes</h1></header>
+<main>
+  <section>
+    <input id="search" type="search" placeholder="Search recipes...">
+    <div id="list"></div>
+  </section>
+  <section>
+    <h2 id="form-title">Add a recipe</h2>
+    <form id="form">
+      <input name="title" placeholder="Title" required>
+      <input name="author" placeholder="Who made it famous? (e.g. Grandma Rose)">
+      <textarea name="story" placeholder="The story behind it"></textarea>
+      <textarea name="ingredients" placeholder="Ingredients (one per line)"></textarea>
+      <textarea name="steps" placeholder="Steps (one per line)"></textarea>
+      <button type="submit">Save</button>
+      <button type="button" id="cancel" hidden>Cancel</button>
+    </form>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

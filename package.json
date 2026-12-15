@@ -1,0 +1,11 @@
+{
+  "name": "family-recipe",
+  "version": "1.0.0",
+  "description": "A web app that documents family recipes",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "license": "MIT"
+}
