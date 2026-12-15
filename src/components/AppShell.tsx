@@ -14,7 +14,7 @@ export function AppShell({ children, accountEmail, onConnect }: { children: Reac
 
   return <div className="app-shell">
     <aside className="sidebar">
-      <a className="brand" href="#/"><span className="brand-mark">✳</span><span>Family<br /><em>Kitchen</em></span></a>
+      <a className="brand" href="#/"><span className="brand-mark">✳</span><span>Lu & Zengtao Family<br /><em>Kitchen</em></span></a>
       <nav aria-label="主导航">
         <p className="nav-label">探索菜谱</p>
         {navItems.map(([href, label]) => <a className={isActive(href) ? 'nav-link active' : 'nav-link'} href={`#${href}`} key={href}>{label}</a>)}
