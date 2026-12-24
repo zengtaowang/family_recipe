@@ -58,7 +58,9 @@ export async function signInWithGoogle(): Promise<GoogleSession> {
       scope: scopes,
       callback: (response) => response.access_token ? resolve(response.access_token) : reject(new Error(response.error_description ?? response.error ?? 'Google 授权未完成。')),
     })
-    client.requestAccessToken({ prompt: 'consent' })
+    // Reuse the Google account and permissions already granted to this app.
+    // Google will still show its consent screen when authorization is needed.
+    client.requestAccessToken({ prompt: '' })
   })
   const response = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', { headers: { Authorization: `Bearer ${token}` } })
   if (!response.ok) throw new Error('已授权，但无法读取 Google 账户信息。')
