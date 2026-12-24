@@ -50,7 +50,7 @@ export function RecipeFormPage({ recipe, onSave }: { recipe?: Recipe; onSave: (r
     setPhotoBusy(true)
     setPhotoProgress('正在上传照片…')
     try {
-      const uploaded = await uploadRecipePhoto(file, activeDriveToken, recipe?.id ?? crypto.randomUUID())
+      const uploaded = await uploadRecipePhoto(file, activeDriveToken, recipe?.id ?? crypto.randomUUID(), draft.categoryId)
       setCoverPhotoId(uploaded.id)
       update('coverPhotoUrl', uploaded.url)
       setPhotoPreviewUrl(URL.createObjectURL(file))

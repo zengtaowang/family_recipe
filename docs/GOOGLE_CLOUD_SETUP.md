@@ -7,7 +7,7 @@ This project intentionally contains no Google credentials. The browser applicati
 1. Create the `Family Kitchen` folder in Google Drive and share it with both household accounts as **Editor**.
 2. Create `Recipe Photos` and the category subfolders below it.
 3. Create the `Recipes` Google Spreadsheet with `Recipes`, `Ingredients`, `Steps`, and `Categories` tabs using the headers in the project README.
-4. Copy the spreadsheet ID and `Recipe Photos` folder ID. These values are identifiers, not secrets, but keep them out of public documentation if the repository is public.
+4. Copy the spreadsheet ID, `Recipe Photos` folder ID, and the ID of each category folder. These values are identifiers, not secrets, but keep them out of public documentation if the repository is public.
 
 ## 2. Configure Google Cloud
 
@@ -24,7 +24,7 @@ Do not create or add a client secret to this static application. The OAuth clien
 
 ## 3. Local environment
 
-Copy `.env.example` to `.env.local` and fill in the three `VITE_` identifiers. `.env.local` is ignored by Git.
+Copy `.env.example` to `.env.local` and fill in the `VITE_` identifiers. Photos require a folder ID for every category; uploads are placed directly in the matching category folder. `.env.local` is ignored by Git.
 
 Phase 3 uses Google Identity Services to request short-lived access tokens. Initial sign-in requests Sheets, identity, and the narrow `drive.file` permission so the app can securely render uploaded photos through the Drive API. Tokens are not persisted in localStorage.
 
