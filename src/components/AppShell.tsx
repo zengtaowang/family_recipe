@@ -26,5 +26,17 @@ export function AppShell({ children, accountEmail, onConnect }: { children: Reac
     <header className="mobile-header"><a className="brand" href="#/"><span className="brand-mark">✳</span>Family Kitchen</a>{accountEmail ? <span className="account-chip">已连接</span> : <button className="add-button compact" onClick={onConnect}>连接 Google</button>}</header>
     <button className="google-connect" type="button" onClick={onConnect} disabled={!onConnect}>{accountEmail ? `☁ ${accountEmail}` : '连接 Google 云端'}</button>
     <main className="content">{children}</main>
+    <nav className="mobile-nav" aria-label="手机导航">
+      {[
+        ['/', '⌂', '首页'],
+        ['/recipes', '▤', '菜谱'],
+        ['/recipes/new', '＋', '添加'],
+        ['/favorites', '♡', '收藏'],
+        ['/roulette', '✳', '选菜'],
+      ].map(([href, icon, label]) => {
+        const active = href === '/recipes' ? path === '/recipes' || path.startsWith('/category/') || path.startsWith('/recipe/') : isActive(href)
+        return <a href={`#${href}`} key={href} className={`${active ? 'active ' : ''}${href === '/recipes/new' ? 'mobile-nav-add' : ''}`} aria-current={active ? 'page' : undefined}><span aria-hidden="true">{icon}</span><small>{label}</small></a>
+      })}
+    </nav>
   </div>
 }
