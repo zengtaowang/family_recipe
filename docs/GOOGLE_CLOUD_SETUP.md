@@ -26,11 +26,11 @@ Do not create or add a client secret to this static application. The OAuth clien
 
 Copy `.env.example` to `.env.local` and fill in the `VITE_` identifiers. Photos require a folder ID for every category; uploads are placed directly in the matching category folder. `.env.local` is ignored by Git.
 
-Phase 3 uses Google Identity Services to request short-lived access tokens. Initial sign-in requests Sheets, identity, and the narrow `drive.file` permission so the app can securely render uploaded photos through the Drive API. Tokens are not persisted in localStorage.
+Google Identity Services provides short-lived access tokens that are not persisted in localStorage. Sign-in requests Sheets, identity, `drive.file` for uploads, and `drive.readonly` to display photos uploaded by another household member. Each user must consent to the additional permission when reconnecting.
 
-## Scope decision to validate in Phase 3
+## Drive permissions
 
-Recipe-table writes require `https://www.googleapis.com/auth/spreadsheets`. Drive photo upload and management should use the narrowest viable scope. `https://www.googleapis.com/auth/drive.file` is preferable when the Picker/app-created-file model supports the chosen shared-folder flow; otherwise its limitation needs to be tested and documented before asking for broader Drive access. Do not introduce a restricted Drive-wide scope without that validation.
+Recipe-table writes require `https://www.googleapis.com/auth/spreadsheets`. The `drive.file` scope does not reliably grant one user access through the app to files another user uploaded. The app therefore also requests `https://www.googleapis.com/auth/drive.readonly`: this is a restricted scope that allows the app to read all Drive files the signed-in user can access, not just recipe photos. Drive sharing permissions still apply. Google may require additional verification for a published app; check the Google Auth Platform configuration. Verify with both household accounts after deployment, including photos uploaded by each account. A per-file Google Picker flow could avoid the broader scope, but would require users to select the shared photos for the app.
 
 ## GitHub Pages
 
