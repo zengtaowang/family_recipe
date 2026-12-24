@@ -29,16 +29,23 @@ const scopes = [
 
 export const isGoogleConfigured = Boolean(clientId)
 
-function loadGoogleIdentityServices() {
-  return new Promise<void>((resolve, reject) => {
-    if (window.google?.accounts.oauth2) return resolve()
+let googleIdentityServicesPromise: Promise<void> | undefined
+
+export function loadGoogleIdentityServices() {
+  if (window.google?.accounts.oauth2) return Promise.resolve()
+  if (googleIdentityServicesPromise) return googleIdentityServicesPromise
+  googleIdentityServicesPromise = new Promise<void>((resolve, reject) => {
     const script = document.createElement('script')
     script.src = 'https://accounts.google.com/gsi/client'
     script.async = true
     script.onload = () => resolve()
-    script.onerror = () => reject(new Error('无法加载 Google 登录服务。请检查网络后重试。'))
+    script.onerror = () => {
+      googleIdentityServicesPromise = undefined
+      reject(new Error('无法加载 Google 登录服务。请检查网络后重试。'))
+    }
     document.head.append(script)
   })
+  return googleIdentityServicesPromise
 }
 
 export async function signInWithGoogle(): Promise<GoogleSession> {
@@ -59,9 +66,11 @@ export async function signInWithGoogle(): Promise<GoogleSession> {
   return { accessToken: token, email: profile.email }
 }
 
-export async function requestDriveAccess(): Promise<string> {
+export function requestDriveAccess(): Promise<string> {
   if (!clientId) throw new Error('缺少 Google Client ID。请检查 .env.local。')
-  await loadGoogleIdentityServices()
+  // This call must remain synchronous with a tap. Mobile browsers block the
+  // Google consent window if it runs after awaiting the file picker callback.
+  if (!window.google?.accounts.oauth2) return Promise.reject(new Error('Google 登录服务仍在加载。请稍候再点“授权 Google Drive”。'))
   return new Promise((resolve, reject) => {
     let settled = false
     const timeout = window.setTimeout(() => finish(() => reject(new Error('Google Drive 授权没有响应。请检查浏览器是否拦截了弹出窗口，然后重试。'))), 45000)
