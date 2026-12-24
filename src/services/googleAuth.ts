@@ -24,6 +24,7 @@ declare global {
 const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID as string | undefined
 const scopes = [
   'https://www.googleapis.com/auth/spreadsheets',
+  'https://www.googleapis.com/auth/drive.file',
   'https://www.googleapis.com/auth/userinfo.email',
 ].join(' ')
 

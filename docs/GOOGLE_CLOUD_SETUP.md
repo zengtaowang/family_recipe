@@ -26,7 +26,7 @@ Do not create or add a client secret to this static application. The OAuth clien
 
 Copy `.env.example` to `.env.local` and fill in the three `VITE_` identifiers. `.env.local` is ignored by Git.
 
-Phase 3 uses Google Identity Services to request short-lived access tokens. Initial sign-in requests only Sheets and identity access. Drive permissions are requested later, only when the user starts a photo upload. Tokens are not persisted in localStorage.
+Phase 3 uses Google Identity Services to request short-lived access tokens. Initial sign-in requests Sheets, identity, and the narrow `drive.file` permission so the app can securely render uploaded photos through the Drive API. Tokens are not persisted in localStorage.
 
 ## Scope decision to validate in Phase 3
 
